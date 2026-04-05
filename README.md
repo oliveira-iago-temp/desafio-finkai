@@ -6,9 +6,9 @@ Solução em **Python** para o desafio **LLM-powered Record Categorizer**: class
 
 ### Resumo
 
-- **Entrada:** linhas curtas de texto (ex.: `Supermarket`, `Ifood`, `Transfer 100 to Alex`).
+- **Entrada:** linhas curtas de texto (ex.: `Supermarket`, `Transfer 100 to Alex`).
 - **Processamento:** classificação via **LLM**.
-- **Saída:** JSON com categorias normalizadas e campos extraídos (valor, moeda, direção, confiança, etc.).
+- **Saída:** JSON com categorias normalizadas e campos extraídos (valor, moeda, direção, confiança).
 
 ---
 
@@ -20,7 +20,7 @@ Solução em **Python** para o desafio **LLM-powered Record Categorizer**: class
 | Categorias | **15 categorias sugeridas** no enunciado, fixas em `main.py` |
 | Validação | Checagem de schema após a resposta do modelo (chaves, `category` permitida, `original` igual à entrada, `direction`, `amount`, `confidence`) |
 | Entrada | Linhas não vazias por **stdin** ou **arquivo** (`python main.py caminho.txt`) |
-| Saída | Array JSON no **stdout** (indentado) |
+| Saída | Array JSON (indentado) |
 | Testes | `pytest` em `tests/`, **sem chamadas de rede** (mocks) |
 
 ---
@@ -57,7 +57,7 @@ Solução em **Python** para o desafio **LLM-powered Record Categorizer**: class
    API_KEY=sua_chave_groq
    ```
 
-4. Executar com o arquivo de exemplo ou com stdin:
+4. Executar com o arquivo de exemplo:
 
    ```bash
    python main.py records.txt
@@ -65,7 +65,7 @@ Solução em **Python** para o desafio **LLM-powered Record Categorizer**: class
    python3 main.py records.txt
    ```
 
-O resultado aparece no **terminal (stdout)**. Mensagens de erro vão para **stderr**.
+O resultado aparece no **terminal**.
 
 [`records.txt`](records.txt) repete os cinco exemplos do enunciado e acrescenta linhas extras com valores, moedas e nomes de estabelecimento (estilo extrato) para exercitar extração de `amount`, contraparte e categorias.
 
